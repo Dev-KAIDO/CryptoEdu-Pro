@@ -9,6 +9,8 @@ import math
 import re
 
 import customtkinter as ctk
+import json
+import os
 
 from core.algorithms import CryptoCore
 from core.textutils import fix_bidi
@@ -16,6 +18,105 @@ from core.alphabet import ARABIC_ALPHABET, ARABIC_INDEX, LATIN_ALPHABET, LATIN_I
 
 
 class AnalysisViewMixin:
+    # ---------------------------------------------------------------------
+    # Helper: load analysis steps from i18n/analysis.json according to language
+    # ---------------------------------------------------------------------
+    def _load_analysis_steps(self, cipher_name: str):
+        """Return a list of step dictionaries for *cipher_name* in the
+        currently selected language.
+        The JSON file lives under ``i18n/analysis.json`` and has the shape::
+
+            {
+                "en": {"caesar": [...], "vigenere": [...]},
+                "ar": {"caesar": [...], "vigenere": [...]}
+            }
+
+        ``self.language_manager.current_code`` yields ``"EN"`` or ``"AR"``
+        (uppercase).  The function normalises to lower‑case keys.
+        """
+        try:
+            json_path = os.path.join(os.path.dirname(__file__), "..", "i18n", "analysis.json")
+            with open(json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except Exception as exc:
+            # Fail‑soft: return a single step explaining the error.
+            return [{"text": f"Error loading analysis steps: {exc}", "explanation": ""}]
+
+        lang_key = self.language_manager.current_code.lower()
+        cipher_key = cipher_name.lower()
+        return data.get(lang_key, {}).get(cipher_key, [])
+
+    # ---------------------------------------------------------------------
+    # Rendering helpers for analysis steps
+    # ---------------------------------------------------------------------
+    def _clear_analysis_content(self):
+        """Remove all children from ``self.analysis_content``.
+        Called before re‑building the view for a new cipher.
+        """
+        for child in self.analysis_content.winfo_children():
+            child.destroy()
+
+    def _render_analysis_steps(self, steps):
+        """Create a series of ``CTkLabel`` widgets inside ``self.analysis_content``.
+        Each step may contain ``key`` / ``value`` placeholders that are highlighted
+        using custom tags (implemented via ``CTkLabel`` text styling).  Tooltips are
+        added when an ``explanation`` field exists.
+        """
+        for i, step in enumerate(steps, start=1):
+            # Prepare the display text – replace placeholders with highlighted
+            # fragments using simple string replacement.  For a production UI we
+            # would use a richer widget (e.g., a Text widget with tags), but CTkLabel
+            # is sufficient for a quick visual prototype.
+            txt = step.get("text", "")
+            key = step.get("key")
+            val = step.get("value")
+            if key:
+                txt = txt.replace(key, f"{key}")
+            if val:
+                txt = txt.replace(val, f"{val}")
+
+            # Create the label with appropriate justification (RTL/LTR)
+            lbl = ctk.CTkLabel(
+                self.analysis_content,
+                text=txt,
+                wraplength=560,
+                justify=self.language_manager.justify,
+                font=("Segoe UI", 12),
+                anchor="w"
+            )
+            lbl.pack(fill="x", pady=4, padx=4, anchor="w")
+            # Tooltip for explanation (if any)
+            expl = step.get("explanation")
+            if expl:
+                ctk.CTkToolTip(lbl, message=expl)
+
+    # ---------------------------------------------------------------------
+    # Overridden analysis page opening to include step rendering
+    # ---------------------------------------------------------------------
+    def _open_analysis_page(self):
+        if not getattr(self, "_analysis_ready", False):
+            self.status_bar.set_status(
+                "\u26a0\ufe0f " + (
+                    "\u0642\u0645 \u0628\u0639\u0645\u0644\u064a\u0629 \u062a\u0634\u0641\u064a\u0631 \u0623\u0648\u0644\u0627\u064b!"
+                    if self.language_manager.is_rtl else "Run an encryption operation first!"
+                ),
+                "#f59e0b"
+            )
+            return
+        page = self.analysis_page
+        page.grid()
+        page.tkraise()
+        # ---- Update title ---------------------------------------------------
+        self.analysis_page_title.configure(
+            text=("\U0001f50d  " + self._L("تحليل التشفير", "Encryption Analysis") + " — " + self.current_cipher)
+        )
+        # ---- Render the step‑by‑step analysis -------------------------------
+        steps = self._load_analysis_steps(self.current_cipher)
+        self._clear_analysis_content()
+        self._render_analysis_steps(steps)
+        # ---- Scroll to top (respecting RTL/LTR) -----------------------------
+        self.after(120, lambda: self._scroll_analysis_page())
+
     def _build_analysis_section(self):
         """زر تحليل أنيق بجانب اسم التشفير — يظهر فقط بعد تنفيذ تشفير/فك تشفير."""
         T = self._T

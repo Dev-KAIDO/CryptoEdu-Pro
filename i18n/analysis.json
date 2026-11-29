@@ -1,0 +1,24 @@
+{
+  "en": {
+    "caesar": [
+      {"text": "Shift each letter by {key} positions.", "key": "{key}", "value": "{shifted}", "explanation": "The Caesar cipher rotates each letter forward by the key value."},
+      {"text": "Resulting ciphertext: {cipher}", "key": "{cipher}", "value": "{cipher}", "explanation": "The final encrypted string after applying the shift."}
+    ],
+    "vigenere": [
+      {"text": "Repeat the key to match the plaintext length.", "explanation": "Creates a key stream of equal length to the text."},
+      {"text": "Combine each plaintext character with the corresponding key character (mod 26).", "explanation": "Adds the alphabetical index of the key character to the plaintext character."},
+      {"text": "Resulting ciphertext: {cipher}", "key": "{cipher}", "value": "{cipher}", "explanation": "The final encrypted text."}
+    ]
+  },
+  "ar": {
+    "caesar": [
+      {"text": "إزاحة كل حرف بمقدار {key} موضع.", "key": "{key}", "value": "{shifted}", "explanation": "شفرة سيزر تقوم بتدوير كل حرف إلى الأمام بمقدار قيمة المفتاح."},
+      {"text": "النص المشفّر الناتج: {cipher}", "key": "{cipher}", "value": "{cipher}", "explanation": "السلسلة النهائية بعد تطبيق الإزاحة."}
+    ],
+    "vigenere": [
+      {"text": "تكرار المفتاح ليتطابق مع طول النص الأصلي.", "explanation": "ينشئ تدفقًا من المفاتيح بطول يساوي النص."},
+      {"text": "دمج كل حرف من النص الأصلي مع الحرف المقابل من المفتاح (mod 26).", "explanation": "يضيف فهرس الحرف من المفتاح إلى فهرس حرف النص الأصلي."},
+      {"text": "النص المشفّر الناتج: {cipher}", "key": "{cipher}", "value": "{cipher}", "explanation": "النص المشفّر النهائي."}
+    ]
+  }
+}
