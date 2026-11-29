@@ -1,12 +1,12 @@
 # CryptoEdu Pro
 
 <div align="center">
-  <img src="https://placehold.co/1000x300?text=CryptoEdu+Pro+Hero+Banner" alt="CryptoEdu Pro Banner" width="1000"/>
+  <img src="docs/cryptoedu-cover.svg" alt="CryptoEdu Pro cover" width="1000"/>
 </div>
 
 <!-- Animated preview of the UI (replace with real GIF) -->
 <div align="center">
-  <img src="https://placehold.co/800x450?text=UI+Demo+GIF" alt="UI Demo GIF" width="800"/>
+  <img src="docs/cryptoedu-features.svg" alt="CryptoEdu features illustration" width="800"/>
 </div>
 
 ---
@@ -31,9 +31,9 @@
 - 🖼️ **واجهة متعددة اللغات** (العربية / الإنجليزية) مع دعم RTL/LTR.
 - 🎞️ **تحليل بصري تدرجي** لكل خوارزمية مع رسوم بيانية مبدئية.
 - 🎨 **ثيمات متعددة** (Midnight, Ocean, Emerald, Purple Haze).
-- 📸 **معرض لقطات الشاشة** للميزات (placeholder below).
+- 📸 **معرض لقطات الشاشة** للميزات (أمثلة من ملف `docs/`).
 - 🛠️ **شارات CI/CD** وعرض حالة الاختبارات.
-- 📊 **مخطط Mermeid** يوضح تدفق الاستخدام (see below).
+- 📊 **مخطط Mermaid** يوضح تدفق الاستخدام (أدناه).
 - 📦 **ثلاثيات متقدمة**: نسخة محلية، ملفات اعتماد، وثائق عربية.
 
 ---
@@ -56,14 +56,14 @@ flowchart TD
 
 ---
 
-## 📷 معرض لقطات الشاشة (placeholders)
+## 📷 معرض لقطات الشاشة
 
 <div align="center">
-  <img src="https://placehold.co/800x450?text=واجهة+التطبيق" alt="App UI" width="800"/>
+  <img src="docs/cryptoedu-icon.png" alt="App icon" width="200"/>
 </div>
 
 <div align="center">
-  <img src="https://placehold.co/800x450?text=تحليل+الخطوات" alt="Step‑by‑step analysis" width="800"/>
+  <img src="docs/cryptoedu-learning-map.svg" alt="Learning map" width="800"/>
 </div>
 
 ---
@@ -103,7 +103,7 @@ flowchart TD
 git clone https://github.com/Dev-KAIDO/CryptoEdu-Pro.git
 cd CryptoEdu-Pro
 
-# إنشاء بيئة افتراضية (مستحسن)
+# إنشاء بيئة افتراضية (مستحسّن)
 python -m venv .venv
 .venv\Scripts\activate   # Windows
 # source .venv/bin/activate   # Linux/macOS
@@ -152,5 +152,5 @@ python main.py
 ---
 
 <p align="center">
-  <img src="https://placehold.co/600x150?text=Powered+by+CryptoEdu+Pro" alt="Powered by CryptoEdu Pro"/>
+  <img src="docs/cryptoedu-mark.svg" alt="CryptoEdu mark" width="200"/>
 </p>
