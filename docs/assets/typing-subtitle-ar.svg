@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 64" width="920" height="64" role="img" aria-label="9 خوارزميات تشفير • عربي وإنجليزي • تحليل بصري متدرج • 4 ثيمات داكنة">
+  <defs>
+    <linearGradient id="ceBgAr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f" />
+      <stop offset="50%" stop-color="#121224" />
+      <stop offset="100%" stop-color="#0c1222" />
+    </linearGradient>
+    <linearGradient id="ceBorderAr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="ceTextAr" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="45%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <clipPath id="ceRtlClip">
+      <rect x="920" y="10" width="0" height="44">
+        <animate attributeName="x" values="840;46;46;840" keyTimes="0;0.34;0.88;1" dur="9s" repeatCount="indefinite" />
+        <animate attributeName="width" values="0;794;794;0" keyTimes="0;0.34;0.88;1" dur="9s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="62" rx="14" fill="url(#ceBgAr)" stroke="url(#ceBorderAr)" stroke-width="1.5" />
+
+  <circle cx="38" cy="20" r="1.6" fill="#06b6d4">
+    <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="62" cy="44" r="1.4" fill="#f59e0b">
+    <animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.3s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Mini glowing shield icon on right -->
+  <circle cx="881" cy="32" r="13" fill="#7c3aed" fill-opacity="0.18">
+    <animate attributeName="r" values="11;14;11" dur="2.4s" repeatCount="indefinite" />
+    <animate attributeName="fill-opacity" values="0.28;0.1;0.28" dur="2.4s" repeatCount="indefinite" />
+  </circle>
+  <path d="M881 20 L890 24 V31 C890 37.5 886 41.8 881 44 C876 41.8 872 37.5 872 31 V24 Z" fill="#131d30" stroke="#06b6d4" stroke-width="1.6" />
+  <circle cx="881" cy="31" r="2.4" fill="#fbbf24" />
+  <path d="M881 33 V37" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" />
+
+  <text x="844" y="38" text-anchor="end" direction="rtl" fill="#a78bfa" fill-opacity="0.16" font-family="'Cairo', 'Segoe UI', Tahoma, sans-serif" font-size="16" font-weight="600">
+    9 خوارزميات تشفير  •  عربي وإنجليزي (28 / 26 حرفاً)  •  تحليل بصري متدرج  •  4 ثيمات داكنة
+  </text>
+
+  <g clip-path="url(#ceRtlClip)">
+    <text x="844" y="38" text-anchor="end" direction="rtl" fill="url(#ceTextAr)" font-family="'Cairo', 'Segoe UI', Tahoma, sans-serif" font-size="16" font-weight="600">
+      9 خوارزميات تشفير  •  عربي وإنجليزي (28 / 26 حرفاً)  •  تحليل بصري متدرج  •  4 ثيمات داكنة
+    </text>
+  </g>
+</svg>

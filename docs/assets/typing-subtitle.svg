@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 64" width="920" height="64" role="img" aria-label="9 Ciphers • Arabic &amp; English • Step-by-Step Analysis • 4 Cyber Themes">
+  <defs>
+    <linearGradient id="ceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0f" />
+      <stop offset="50%" stop-color="#121224" />
+      <stop offset="100%" stop-color="#0c1222" />
+    </linearGradient>
+    <linearGradient id="ceBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.7" />
+    </linearGradient>
+    <linearGradient id="ceText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="55%" stop-color="#67e8f9" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <clipPath id="ceClip">
+      <rect x="74" y="12" width="0" height="40">
+        <animate attributeName="width" values="0;796;796;0" keyTimes="0;0.34;0.88;1" dur="9s" repeatCount="indefinite" />
+      </rect>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="62" rx="14" fill="url(#ceBg)" stroke="url(#ceBorder)" stroke-width="1.5" />
+
+  <!-- Subtle pulse nodes -->
+  <circle cx="884" cy="20" r="1.6" fill="#06b6d4">
+    <animate attributeName="opacity" values="0.25;0.95;0.25" dur="2.8s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="860" cy="44" r="1.4" fill="#f59e0b">
+    <animate attributeName="opacity" values="0.9;0.2;0.9" dur="2.3s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Mini glowing shield icon on left -->
+  <circle cx="39" cy="32" r="13" fill="#7c3aed" fill-opacity="0.18">
+    <animate attributeName="r" values="11;14;11" dur="2.4s" repeatCount="indefinite" />
+    <animate attributeName="fill-opacity" values="0.28;0.1;0.28" dur="2.4s" repeatCount="indefinite" />
+  </circle>
+  <path d="M39 20 L48 24 V31 C48 37.5 44 41.8 39 44 C34 41.8 30 37.5 30 31 V24 Z" fill="#131d30" stroke="#06b6d4" stroke-width="1.6" />
+  <circle cx="39" cy="31" r="2.4" fill="#fbbf24" />
+  <path d="M39 33 V37" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" />
+
+  <!-- Faint background text -->
+  <text x="74" y="38" fill="#a78bfa" fill-opacity="0.15" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.35">
+    9 Ciphers  •  Arabic &amp; English (28/26)  •  Step-by-Step Lab  •  4 Cyber Themes
+  </text>
+
+  <!-- Animated reveal -->
+  <g clip-path="url(#ceClip)">
+    <text x="74" y="38" fill="url(#ceText)" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="0.35">
+      9 Ciphers  •  Arabic &amp; English (28/26)  •  Step-by-Step Lab  •  4 Cyber Themes
+    </text>
+  </g>
+
+  <!-- Cursor -->
+  <rect x="74" y="21" width="2.4" height="22" rx="1" fill="#f59e0b">
+    <animate attributeName="x" values="74;862;862;74" keyTimes="0;0.34;0.88;1" dur="9s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="1;0;1" dur="0.85s" repeatCount="indefinite" />
+  </rect>
+</svg>

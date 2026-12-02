@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 218" width="920" height="218" role="img" aria-label="CryptoEdu Pro 4 Built-in Dark Themes: Midnight, Ocean, Purple Haze, Emerald">
+  <defs>
+    <linearGradient id="frameBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08090f" />
+      <stop offset="100%" stop-color="#0f1221" />
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="918" height="216" rx="16" fill="url(#frameBg)" stroke="#232842" stroke-width="1.5" />
+
+  <!-- 1. Midnight -->
+  <g transform="translate(22, 20)">
+    <rect x="0" y="0" width="204" height="142" rx="12" fill="#0a0a0f" stroke="#2a2a35" stroke-width="1.5" />
+    <rect x="0" y="0" width="52" height="142" rx="12" fill="#08080d" />
+    <rect x="40" y="0" width="12" height="142" fill="#08080d" />
+    <line x1="52" y1="0" x2="52" y2="142" stroke="#2a2a35" stroke-width="1" />
+    <!-- Sidebar pills -->
+    <rect x="10" y="14" width="32" height="18" rx="6" fill="#7c3aed" />
+    <rect x="10" y="42" width="32" height="8" rx="4" fill="#1e1e2e" />
+    <rect x="10" y="56" width="32" height="8" rx="4" fill="#7c3aed" fill-opacity="0.45" />
+    <rect x="10" y="70" width="32" height="8" rx="4" fill="#1e1e2e" />
+    <rect x="10" y="84" width="32" height="8" rx="4" fill="#1e1e2e" />
+    <!-- Window dots -->
+    <circle cx="66" cy="14" r="3" fill="#ef4444" />
+    <circle cx="76" cy="14" r="3" fill="#f59e0b" />
+    <circle cx="86" cy="14" r="3" fill="#10b981" />
+    <!-- Main cards -->
+    <rect x="64" y="28" width="126" height="44" rx="8" fill="#12121a" stroke="#2a2a35" />
+    <rect x="72" y="36" width="68" height="6" rx="3" fill="#a78bfa" />
+    <rect x="72" y="48" width="108" height="14" rx="4" fill="#1a1a25" />
+    <rect x="64" y="80" width="126" height="24" rx="7" fill="#12121a" stroke="#2a2a35" />
+    <rect x="64" y="112" width="74" height="18" rx="6" fill="#7c3aed" />
+    <rect x="144" y="112" width="46" height="18" rx="6" fill="#1a1a25" stroke="#f59e0b" stroke-width="1" />
+    <!-- Label & swatches -->
+    <text x="102" y="164" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Midnight</text>
+    <circle cx="80" cy="179" r="5" fill="#7c3aed" />
+    <circle cx="95" cy="179" r="5" fill="#a78bfa" />
+    <circle cx="110" cy="179" r="5" fill="#06b6d4" />
+    <circle cx="125" cy="179" r="5" fill="#f59e0b" />
+  </g>
+
+  <!-- 2. Ocean -->
+  <g transform="translate(246, 20)">
+    <rect x="0" y="0" width="204" height="142" rx="12" fill="#0c1222" stroke="#1e3a5f" stroke-width="1.5" />
+    <rect x="0" y="0" width="52" height="142" rx="12" fill="#09101e" />
+    <rect x="40" y="0" width="12" height="142" fill="#09101e" />
+    <line x1="52" y1="0" x2="52" y2="142" stroke="#1e3a5f" stroke-width="1" />
+    <rect x="10" y="14" width="32" height="18" rx="6" fill="#0ea5e9" />
+    <rect x="10" y="42" width="32" height="8" rx="4" fill="#1a2d4a" />
+    <rect x="10" y="56" width="32" height="8" rx="4" fill="#0ea5e9" fill-opacity="0.45" />
+    <rect x="10" y="70" width="32" height="8" rx="4" fill="#1a2d4a" />
+    <rect x="10" y="84" width="32" height="8" rx="4" fill="#1a2d4a" />
+    <circle cx="66" cy="14" r="3" fill="#ef4444" />
+    <circle cx="76" cy="14" r="3" fill="#f59e0b" />
+    <circle cx="86" cy="14" r="3" fill="#10b981" />
+    <rect x="64" y="28" width="126" height="44" rx="8" fill="#131d30" stroke="#1e3a5f" />
+    <rect x="72" y="36" width="68" height="6" rx="3" fill="#38bdf8" />
+    <rect x="72" y="48" width="108" height="14" rx="4" fill="#1a2744" />
+    <rect x="64" y="80" width="126" height="24" rx="7" fill="#131d30" stroke="#1e3a5f" />
+    <rect x="64" y="112" width="74" height="18" rx="6" fill="#0ea5e9" />
+    <rect x="144" y="112" width="46" height="18" rx="6" fill="#1a2744" stroke="#f59e0b" stroke-width="1" />
+    <text x="102" y="164" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Ocean</text>
+    <circle cx="80" cy="179" r="5" fill="#0ea5e9" />
+    <circle cx="95" cy="179" r="5" fill="#38bdf8" />
+    <circle cx="110" cy="179" r="5" fill="#06b6d4" />
+    <circle cx="125" cy="179" r="5" fill="#f59e0b" />
+  </g>
+
+  <!-- 3. Purple Haze -->
+  <g transform="translate(470, 20)">
+    <rect x="0" y="0" width="204" height="142" rx="12" fill="#0f0a1a" stroke="#2d1f5e" stroke-width="1.5" />
+    <rect x="0" y="0" width="52" height="142" rx="12" fill="#0a0714" />
+    <rect x="40" y="0" width="12" height="142" fill="#0a0714" />
+    <line x1="52" y1="0" x2="52" y2="142" stroke="#2d1f5e" stroke-width="1" />
+    <rect x="10" y="14" width="32" height="18" rx="6" fill="#a855f7" />
+    <rect x="10" y="42" width="32" height="8" rx="4" fill="#261a45" />
+    <rect x="10" y="56" width="32" height="8" rx="4" fill="#a855f7" fill-opacity="0.45" />
+    <rect x="10" y="70" width="32" height="8" rx="4" fill="#261a45" />
+    <rect x="10" y="84" width="32" height="8" rx="4" fill="#261a45" />
+    <circle cx="66" cy="14" r="3" fill="#ef4444" />
+    <circle cx="76" cy="14" r="3" fill="#f59e0b" />
+    <circle cx="86" cy="14" r="3" fill="#10b981" />
+    <rect x="64" y="28" width="126" height="44" rx="8" fill="#1a1230" stroke="#2d1f5e" />
+    <rect x="72" y="36" width="68" height="6" rx="3" fill="#c084fc" />
+    <rect x="72" y="48" width="108" height="14" rx="4" fill="#221840" />
+    <rect x="64" y="80" width="126" height="24" rx="7" fill="#1a1230" stroke="#2d1f5e" />
+    <rect x="64" y="112" width="74" height="18" rx="6" fill="#a855f7" />
+    <rect x="144" y="112" width="46" height="18" rx="6" fill="#221840" stroke="#f472b6" stroke-width="1" />
+    <text x="102" y="164" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Purple Haze</text>
+    <circle cx="80" cy="179" r="5" fill="#a855f7" />
+    <circle cx="95" cy="179" r="5" fill="#c084fc" />
+    <circle cx="110" cy="179" r="5" fill="#f472b6" />
+    <circle cx="125" cy="179" r="5" fill="#06b6d4" />
+  </g>
+
+  <!-- 4. Emerald -->
+  <g transform="translate(694, 20)">
+    <rect x="0" y="0" width="204" height="142" rx="12" fill="#0a1210" stroke="#1a4030" stroke-width="1.5" />
+    <rect x="0" y="0" width="52" height="142" rx="12" fill="#08100e" />
+    <rect x="40" y="0" width="12" height="142" fill="#08100e" />
+    <line x1="52" y1="0" x2="52" y2="142" stroke="#1a4030" stroke-width="1" />
+    <rect x="10" y="14" width="32" height="18" rx="6" fill="#10b981" />
+    <rect x="10" y="42" width="32" height="8" rx="4" fill="#1a3528" />
+    <rect x="10" y="56" width="32" height="8" rx="4" fill="#10b981" fill-opacity="0.45" />
+    <rect x="10" y="70" width="32" height="8" rx="4" fill="#1a3528" />
+    <rect x="10" y="84" width="32" height="8" rx="4" fill="#1a3528" />
+    <circle cx="66" cy="14" r="3" fill="#ef4444" />
+    <circle cx="76" cy="14" r="3" fill="#f59e0b" />
+    <circle cx="86" cy="14" r="3" fill="#10b981" />
+    <rect x="64" y="28" width="126" height="44" rx="8" fill="#12201c" stroke="#1a4030" />
+    <rect x="72" y="36" width="68" height="6" rx="3" fill="#34d399" />
+    <rect x="72" y="48" width="108" height="14" rx="4" fill="#1a3028" />
+    <rect x="64" y="80" width="126" height="24" rx="7" fill="#12201c" stroke="#1a4030" />
+    <rect x="64" y="112" width="74" height="18" rx="6" fill="#10b981" />
+    <rect x="144" y="112" width="46" height="18" rx="6" fill="#1a3028" stroke="#f59e0b" stroke-width="1" />
+    <text x="102" y="164" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700">Emerald</text>
+    <circle cx="80" cy="179" r="5" fill="#10b981" />
+    <circle cx="95" cy="179" r="5" fill="#34d399" />
+    <circle cx="110" cy="179" r="5" fill="#06b6d4" />
+    <circle cx="125" cy="179" r="5" fill="#f59e0b" />
+  </g>
+</svg>

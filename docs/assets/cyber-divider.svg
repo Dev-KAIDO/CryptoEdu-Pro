@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 24" width="920" height="24" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="ceDivGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0" />
+      <stop offset="25%" stop-color="#7c3aed" stop-opacity="0.65" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.95" />
+      <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="cePulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="1" />
+      <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <line x1="20" y1="12" x2="900" y2="12" stroke="url(#ceDivGrad)" stroke-width="1.5" stroke-linecap="round" />
+
+  <!-- Center cipher diamond -->
+  <polygon points="460,6 466,12 460,18 454,12" fill="#0c1222" stroke="#06b6d4" stroke-width="1.4" />
+  <circle cx="460" cy="12" r="1.6" fill="#fbbf24" />
+
+  <!-- Traveling cipher packet -->
+  <circle cx="60" cy="12" r="7" fill="url(#cePulse)">
+    <animate attributeName="cx" values="60;860;60" dur="6.5s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="60" cy="12" r="2.1" fill="#e0f2fe">
+    <animate attributeName="cx" values="60;860;60" dur="6.5s" repeatCount="indefinite" />
+  </circle>
+</svg>
