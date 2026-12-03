@@ -67,7 +67,17 @@ TRANSLATIONS = {
         "help": "Help",
         "no_history": "No operations",
         "help_title": "Help Tips",
-        "close": "Close"
+        "close": "Close",
+        "theme": "Theme",
+        "hint_caesar": "Supports English (26) & Arabic (28). Non-letters stay unchanged. Key: integer shift (e.g. 3).",
+        "hint_affine": "Supports English (26) & Arabic (28). Multiplier m must be coprime with 26 (EN) or 28 (AR).",
+        "hint_vigenere": "Supports English & Arabic. Key must match input language (letters only).",
+        "hint_playfair": "Letters & spaces only (J merges with I in EN; 4×7 grid in AR). Decrypt expects even length.",
+        "hint_hill": "Letters & spaces only. Key: 4 letters (EN) or 4 comma-separated integers. Must be invertible.",
+        "hint_diffiehellman": "Derives shared secret s from prime p, base g, and private keys a, b; then shifts input text.",
+        "hint_rsa": "Encrypt: text (char code < n). Decrypt: comma-separated cipher numbers (primes p≠q ≤ 1,000,000).",
+        "hint_sdes": "8-bit binary block (e.g. 10101101) with a 10-bit binary key (e.g. 1010110011).",
+        "hint_des": "64-bit binary block with a 64-bit binary key (56 effective bits after parity drop)."
     },
     "AR": {
         "title": "CryptoEdu الاحترافي V3",
@@ -137,6 +147,16 @@ TRANSLATIONS = {
         "help": "مساعدة",
         "no_history": "لا توجد عمليات",
         "help_title": "نصائح مساعدة",
-        "close": "إغلاق"
+        "close": "إغلاق",
+        "theme": "المظهر",
+        "hint_caesar": "يدعم العربية (28) والإنجليزية (26). الرموز غير الأبجدية تمر كما هي. المفتاح: عدد صحيح للإزاحة.",
+        "hint_affine": "يدعم العربية (28) والإنجليزية (26). يجب أن يكون m أوليًا نسبيًا مع 26 (إنجليزي) أو 28 (عربي).",
+        "hint_vigenere": "يدعم العربية والإنجليزية. يجب أن تطابق لغة المفتاح لغة النص (حروف فقط).",
+        "hint_playfair": "حروف ومسافات فقط (شبكة 5×5 إنجليزي مع J→I، أو 4×7 عربي). فك التشفير يتطلب طولًا زوجيًا.",
+        "hint_hill": "حروف ومسافات فقط. المفتاح: 4 حروف إنجليزية أو 4 أرقام مفصولة بفاصلة (مصفوفة قابلة للعكس).",
+        "hint_diffiehellman": "يشتق سرًا مشتركًا s من العدد الأولي p والمولد g والأسرار a, b ثم يشفّر النص بالإزاحة.",
+        "hint_rsa": "التشفير: نص (قيمة الحرف < n). فك التشفير: أرقام مشفرة مفصولة بفاصلة (p≠q أوليان).",
+        "hint_sdes": "كتلة ثنائية من 8 بت (مثل 10101101) مع مفتاح ثنائي من 10 بت (مثل 1010110011).",
+        "hint_des": "كتلة ثنائية من 64 بت مع مفتاح ثنائي من 64 بت (56 بت فعّالة عبر 16 جولة فيستل)."
     }
 }

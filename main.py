@@ -20,7 +20,7 @@ from ui.language_manager import LanguageManager
 from ui.theme_manager import ThemeManager
 from core.textutils import fix_bidi
 
-from ui.styles import AppSizes
+from ui.styles import AppFonts, AppSizes
 from ui.widgets import StatusBar
 
 
@@ -148,69 +148,102 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         except Exception:
             pass
 
+        for page_attr in ("tab_crypto_page", "tab_code"):
+            try:
+                getattr(self, page_attr).configure(fg_color=self._T["BG_DARK"])
+            except Exception:
+                pass
+
         self._apply_theme_sidebar()
         self._apply_theme_crypto_tab()
         self._apply_theme_code_tab()
+        if hasattr(self, "_apply_theme_keys"):
+            self._apply_theme_keys()
+        if hasattr(self, "_apply_theme_analysis_page"):
+            self._apply_theme_analysis_page()
+        if hasattr(self, "_update_text_stats"):
+            self._update_text_stats()
 
     def _apply_theme_sidebar(self):
         T = self._T
+        for attr, kwargs in (
+            ("icon_bg", {"fg_color": T["PRIMARY"]}),
+            ("logo", {"text_color": T["TEXT_WHITE"]}),
+            ("author_card", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
+            ("author", {"text_color": T["PRIMARY_LIGHT"]}),
+            ("_sidebar_lang_label", {"text_color": T["TEXT_GRAY"]}),
+            ("_sidebar_theme_label", {"text_color": T["TEXT_GRAY"]}),
+            ("_sidebar_cipher_label", {"text_color": T["TEXT_GRAY"]}),
+            (
+                "lang_btn",
+                {
+                    "selected_color": T["PRIMARY"],
+                    "selected_hover_color": T["PRIMARY_LIGHT"],
+                    "unselected_color": T["BG_CARD"],
+                    "unselected_hover_color": T["BG_CARD_HOVER"],
+                    "text_color": T["TEXT_WHITE"],
+                },
+            ),
+            (
+                "cipher_search",
+                {
+                    "fg_color": T["BG_INPUT"],
+                    "text_color": T["TEXT_WHITE"],
+                    "border_color": T["BORDER_COLOR"],
+                },
+            ),
+            ("cipher_info_card", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
+            ("cipher_info_label", {"text_color": T["TEXT_LIGHT"]}),
+            ("operations_card", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
+            ("ops_label", {"text_color": T["TEXT_LIGHT"]}),
+            ("quick_test_btn", {"fg_color": T["PRIMARY"], "hover_color": T["PRIMARY_LIGHT"]}),
+            ("history_frame", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
+            ("_sidebar_history_label", {"text_color": T["TEXT_LIGHT"]}),
+            ("history_clear_btn", {"hover_color": T["ERROR"], "text_color": T["TEXT_GRAY"]}),
+            ("history_list_frame", {"fg_color": T["BG_INPUT"]}),
+            (
+                "help_btn",
+                {
+                    "fg_color": T["BG_CARD"],
+                    "hover_color": T["BG_CARD_HOVER"],
+                    "text_color": T["ACCENT"],
+                    "border_color": T["BORDER_COLOR"],
+                },
+            ),
+            (
+                "_sidebar_scroll",
+                {
+                    "scrollbar_button_color": T["BORDER_COLOR"],
+                    "scrollbar_button_hover_color": T["PRIMARY"],
+                },
+            ),
+        ):
+            try:
+                getattr(self, attr).configure(**kwargs)
+            except Exception:
+                pass
+        for div in getattr(self, "_sidebar_dividers", ()):
+            try:
+                div.configure(fg_color=T["BORDER_COLOR"])
+            except Exception:
+                pass
         try:
-            self.icon_bg.configure(fg_color=T["PRIMARY"])
+            self._refresh_history()
         except Exception:
             pass
         try:
-            self.logo.configure(text_color=T["TEXT_WHITE"])
+            if self.theme_menu.get() != self.current_theme_name:
+                self.theme_menu.set(self.current_theme_name)
+            self.theme_menu.apply_theme(T)
         except Exception:
             pass
         try:
-            self.author.configure(text_color=T["TEXT_MUTED"])
+            self.cipher_menu.configure(item_badges=self._cipher_badges())
+            self.cipher_menu.apply_theme(T)
         except Exception:
             pass
         try:
-            self.lang_btn.configure(
-                selected_color=T["PRIMARY"],
-                selected_hover_color=T["PRIMARY_LIGHT"],
-                unselected_color=T["BG_CARD"],
-                unselected_hover_color=T["BG_CARD_HOVER"]
-            )
-        except Exception:
-            pass
-        try:
-            self.theme_menu.configure(
-                fg_color=T["PRIMARY"],
-                button_color=T["PRIMARY_DARK"],
-                button_hover_color=T["PRIMARY_LIGHT"],
-                dropdown_fg_color=T["BG_CARD"],
-                dropdown_hover_color=T["BG_CARD_HOVER"]
-            )
-        except Exception:
-            pass
-        try:
-            self.cipher_menu.configure(
-                fg_color=T["PRIMARY"],
-                button_color=T["PRIMARY_DARK"],
-                button_hover_color=T["PRIMARY_LIGHT"],
-                dropdown_fg_color=T["BG_CARD"],
-                dropdown_hover_color=T["BG_CARD_HOVER"]
-            )
-        except Exception:
-            pass
-        try:
-            self.cipher_info_card.configure(fg_color=T["BG_CARD"], border_color=T["BORDER_COLOR"])
-            self.cipher_info_label.configure(text_color=T["TEXT_LIGHT"])
-        except Exception:
-            pass
-        try:
-            self.author_card.configure(fg_color=T["BG_CARD"], border_color=T["BORDER_COLOR"])
-        except Exception:
-            pass
-        try:
-            self.operations_card.configure(fg_color=T["BG_CARD"])
-            self.ops_label.configure(text_color=T["TEXT_GRAY"])
-        except Exception:
-            pass
-        try:
-            self.status_bar.configure(fg_color=T["BG_CARD"])
+            self.status_bar.apply_theme(T)
         except Exception:
             pass
 
@@ -218,68 +251,129 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         T = self._T
         try:
             if self._current_tab == "crypto":
-                self._tab_btn_crypto.configure(fg_color=T["PRIMARY"], text_color="#ffffff", border_color="transparent")
-                self._tab_btn_code.configure(fg_color="transparent", text_color=T["TEXT_GRAY"], border_color=T["BORDER_COLOR"])
+                self._tab_btn_crypto.configure(
+                    fg_color=T["PRIMARY"], hover_color=T["PRIMARY_LIGHT"], text_color="#ffffff", border_width=0
+                )
+                self._tab_btn_code.configure(
+                    fg_color="transparent",
+                    hover_color=T["BG_CARD_HOVER"],
+                    text_color=T["TEXT_GRAY"],
+                    border_width=2,
+                    border_color=T["BORDER_COLOR"],
+                )
             else:
-                self._tab_btn_code.configure(fg_color=T["PRIMARY"], text_color="#ffffff", border_color="transparent")
-                self._tab_btn_crypto.configure(fg_color="transparent", text_color=T["TEXT_GRAY"], border_color=T["BORDER_COLOR"])
-        except Exception:
-            pass
-        try:
-            self.cipher_title_label.configure(text_color=T["TEXT_WHITE"])
-            self.cipher_desc_label.configure(text_color=T["TEXT_GRAY"])
+                self._tab_btn_code.configure(
+                    fg_color=T["PRIMARY"], hover_color=T["PRIMARY_LIGHT"], text_color="#ffffff", border_width=0
+                )
+                self._tab_btn_crypto.configure(
+                    fg_color="transparent",
+                    hover_color=T["BG_CARD_HOVER"],
+                    text_color=T["TEXT_GRAY"],
+                    border_width=2,
+                    border_color=T["BORDER_COLOR"],
+                )
         except Exception:
             pass
 
-        for card_attr in ['_input_card', '_output_card', '_key_card']:
+        for attr, kwargs in (
+            ("_tab_bar", {"fg_color": T["BG_CARD"]}),
+            ("_title_icon_box", {"fg_color": T["PRIMARY"]}),
+            ("cipher_title_label", {"text_color": T["TEXT_WHITE"]}),
+            ("cipher_desc_label", {"text_color": T["TEXT_GRAY"]}),
+            ("security_notice_label", {"text_color": T["WARNING_LIGHT"]}),
+            ("input_label", {"text_color": T["TEXT_LIGHT"]}),
+            ("input_char_count", {"text_color": T["PRIMARY_LIGHT"]}),
+            ("input_hint_label", {"text_color": T["INFO_LIGHT"]}),
+            ("key_label", {"text_color": T["TEXT_LIGHT"]}),
+            ("output_label", {"text_color": T["TEXT_LIGHT"]}),
+            ("_btn_divider", {"fg_color": T["BORDER_COLOR"]}),
+            ("_swap_arrow_label", {"text_color": T["TEXT_GRAY"]}),
+            (
+                "tab_crypto",
+                {"scrollbar_button_color": T["BORDER_COLOR"], "scrollbar_button_hover_color": T["PRIMARY"]},
+            ),
+        ):
             try:
-                card = getattr(self, card_attr)
-                card.configure(fg_color=T["BG_CARD"], border_color=T["BORDER_COLOR"])
+                getattr(self, attr).configure(**kwargs)
             except Exception:
                 pass
 
-        for box_attr in ['input_box', 'output_box']:
+        for card_attr in ("_input_card", "_output_card", "_key_card"):
             try:
-                box = getattr(self, box_attr)
-                box.configure(fg_color=T["BG_INPUT"], border_color=T["BORDER_COLOR"])
+                getattr(self, card_attr).configure(fg_color=T["BG_CARD"], border_color=T["BORDER_COLOR"])
             except Exception:
                 pass
 
         try:
-            self.encrypt_btn.configure(fg_color=T["SUCCESS"], hover_color="#34d399")
+            self.input_box.configure(
+                fg_color=T["BG_INPUT"], text_color=T["TEXT_WHITE"], border_color=T["BORDER_COLOR"]
+            )
+            self.output_box.configure(
+                fg_color=T["BG_INPUT"], text_color=T["SUCCESS_LIGHT"], border_color=T["BORDER_COLOR"]
+            )
         except Exception:
             pass
-        try:
-            self.decrypt_btn.configure(fg_color=T["WARNING"], hover_color="#fbbf24")
-        except Exception:
-            pass
-        try:
-            self.copy_btn.configure(fg_color="#6366f1", hover_color=T["PRIMARY"])
-        except Exception:
-            pass
-        try:
-            self.clear_btn.configure(fg_color=T["ERROR"], hover_color="#f87171")
-        except Exception:
-            pass
-        try:
-            self.swap_btn.configure(fg_color=T["SECONDARY"], hover_color=T["PRIMARY_LIGHT"])
-        except Exception:
-            pass
+
+        for btn_attr, kwargs in (
+            ("encrypt_btn", {"fg_color": T["SUCCESS"], "hover_color": T["SUCCESS_LIGHT"]}),
+            ("decrypt_btn", {"fg_color": T["WARNING"], "hover_color": T["WARNING_LIGHT"]}),
+            ("analysis_btn", {"fg_color": T["PRIMARY"], "hover_color": T["PRIMARY_LIGHT"]}),
+            (
+                "copy_btn",
+                {
+                    "fg_color": T["BG_CARD"],
+                    "hover_color": T["BG_CARD_HOVER"],
+                    "text_color": T["TEXT_LIGHT"],
+                    "border_color": T["BORDER_COLOR"],
+                },
+            ),
+            ("clear_btn", {"fg_color": T["ERROR"], "hover_color": T["ERROR_LIGHT"]}),
+            ("swap_btn", {"fg_color": T["SECONDARY"], "hover_color": T["PRIMARY_LIGHT"]}),
+        ):
+            try:
+                getattr(self, btn_attr).configure(**kwargs)
+            except Exception:
+                pass
 
     def _apply_theme_code_tab(self):
         T = self._T
-        try:
-            self.code_display.configure(fg_color=T.get("BG_CODE", T["BG_INPUT"]), border_color=T["BORDER_COLOR"])
-        except Exception:
-            pass
-        try:
-            self.line_numbers.configure(fg_color=T.get("BG_LINENUM", "#0c0c12"))
-        except Exception:
-            pass
-        try:
-            self.expl_display.configure(fg_color=T["BG_INPUT"], border_color=T["BORDER_COLOR"])
-        except Exception:
-            pass
+        for attr, kwargs in (
+            ("_code_header_frame", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
+            ("_expl_header_frame", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
+            ("_code_container", {"fg_color": T.get("BG_CODE", T["BG_INPUT"]), "border_color": T["BORDER_COLOR"]}),
+            ("code_title_label", {"text_color": T["TEXT_WHITE"]}),
+            ("expl_title_label", {"text_color": T["TEXT_WHITE"]}),
+            ("_code_lang_badge", {"text_color": T["PRIMARY_LIGHT"]}),
+            ("line_count_label", {"text_color": T["TEXT_MUTED"]}),
+            (
+                "copy_code_btn",
+                {
+                    "fg_color": T["BG_INPUT"],
+                    "hover_color": T["PRIMARY"],
+                    "text_color": T["TEXT_LIGHT"],
+                    "border_color": T["BORDER_COLOR"],
+                },
+            ),
+            ("code_display", {"fg_color": T.get("BG_CODE", T["BG_INPUT"]), "text_color": T["TEXT_LIGHT"]}),
+            ("line_numbers", {"fg_color": T.get("BG_LINENUM", "#0b0c12"), "text_color": T["TEXT_MUTED"]}),
+            (
+                "expl_display",
+                {
+                    "fg_color": T["BG_INPUT"],
+                    "text_color": T["TEXT_LIGHT"],
+                    "border_color": T["BORDER_COLOR"],
+                },
+            ),
+        ):
+            try:
+                getattr(self, attr).configure(**kwargs)
+            except Exception:
+                pass
+        self._rendered_code_key = None
+        if getattr(self, "_current_tab", None) == "code":
+            self.update_code_content()
+        else:
+            self._code_dirty = True
 
 
     def setup_main_content(self):
@@ -289,23 +383,24 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         self.main_frame.grid_columnconfigure(0, weight=1)
         self.main_frame.grid_rowconfigure(1, weight=1)
 
-        tab_bar = ctk.CTkFrame(self.main_frame, fg_color=T["BG_CARD"], corner_radius=AppSizes.CARD_RADIUS, height=42)
+        tab_bar = ctk.CTkFrame(self.main_frame, fg_color=T["BG_CARD"], corner_radius=AppSizes.CARD_RADIUS, height=44)
         tab_bar.grid(row=0, column=0, sticky="ew", padx=15, pady=(12, 0))
         tab_bar.grid_columnconfigure(0, weight=1)
         tab_bar.grid_columnconfigure(1, weight=1)
         tab_bar.grid_propagate(False)
+        self._tab_bar = tab_bar
 
         tab_labels = self.language_manager.current
 
         self._tab_btn_crypto = ctk.CTkButton(
             tab_bar,
             text="\U0001f510  " + tab_labels["tab_crypto"],
-            font=("Segoe UI", 13, "bold"),
+            font=AppFonts.BUTTON,
             fg_color=T["PRIMARY"],
             hover_color=T["PRIMARY_LIGHT"],
             text_color="#ffffff",
             corner_radius=10,
-            height=30,
+            height=32,
             command=lambda: self._switch_tab("crypto")
         )
         self._tab_btn_crypto.grid(row=0, column=0, sticky="ew", padx=(8, 4), pady=6)
@@ -313,12 +408,12 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         self._tab_btn_code = ctk.CTkButton(
             tab_bar,
             text="\U0001f4dd  " + tab_labels["tab_code"],
-            font=("Segoe UI", 13, "bold"),
+            font=AppFonts.BUTTON,
             fg_color="transparent",
             hover_color=T["BG_CARD_HOVER"],
             text_color=T["TEXT_GRAY"],
             corner_radius=10,
-            height=30,
+            height=32,
             border_width=2,
             border_color=T["BORDER_COLOR"],
             command=lambda: self._switch_tab("code")
@@ -330,12 +425,19 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         content_frame.grid_columnconfigure(0, weight=1)
         content_frame.grid_rowconfigure(0, weight=1)
 
-        self.tab_crypto = ctk.CTkScrollableFrame(content_frame, fg_color="transparent", scrollbar_button_color=T["BORDER_COLOR"], scrollbar_button_hover_color=T["PRIMARY"])
-        self.tab_code = ctk.CTkFrame(content_frame, fg_color="transparent")
+        self.tab_crypto_page = ctk.CTkFrame(content_frame, fg_color=T["BG_DARK"], corner_radius=0)
+        self.tab_crypto = ctk.CTkScrollableFrame(
+            self.tab_crypto_page,
+            fg_color="transparent",
+            scrollbar_button_color=T["BORDER_COLOR"],
+            scrollbar_button_hover_color=T["PRIMARY"],
+        )
+        self.tab_crypto.pack(fill="both", expand=True)
+        self.tab_code = ctk.CTkFrame(content_frame, fg_color=T["BG_DARK"], corner_radius=0)
 
-        self.tab_crypto.grid(row=0, column=0, sticky="nsew")
         self.tab_code.grid(row=0, column=0, sticky="nsew")
-        self.tab_code.grid_remove()
+        self.tab_crypto_page.grid(row=0, column=0, sticky="nsew")
+        self.tab_crypto_page.tkraise()
 
         self._current_tab = "crypto"
 
@@ -344,21 +446,17 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         if tab_name == getattr(self, "_current_tab", None):
             return
         if tab_name == "crypto":
-            self.tab_code.grid_remove()
-            self.tab_crypto.grid(row=0, column=0, sticky="nsew")
             self._tab_btn_crypto.configure(fg_color=T["PRIMARY"], text_color="#ffffff", border_width=0)
             self._tab_btn_code.configure(fg_color="transparent", text_color=T["TEXT_GRAY"], border_width=2, border_color=T["BORDER_COLOR"])
+            self.tab_crypto_page.tkraise()
         else:
-            self.tab_crypto.grid_remove()
-            self.tab_code.grid(row=0, column=0, sticky="nsew")
+            if getattr(self, "_code_dirty", False):
+                self._code_dirty = False
+                self.update_code_content()
             self._tab_btn_code.configure(fg_color=T["PRIMARY"], text_color="#ffffff", border_width=0)
             self._tab_btn_crypto.configure(fg_color="transparent", text_color=T["TEXT_GRAY"], border_width=2, border_color=T["BORDER_COLOR"])
-        if tab_name == "code" and getattr(self, "_code_dirty", False):
-            self._code_dirty = False
-            self.after(10, self.update_code_content)
+            self.tab_code.tkraise()
         self._current_tab = tab_name
-        # ensure visible canvas is updated without blocking
-        self.update_idletasks()
 
 
 
@@ -387,7 +485,7 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
 
 
     def setup_status_bar(self):
-        self.status_bar = StatusBar(self)
+        self.status_bar = StatusBar(self, theme=self._T, is_rtl=self.language_manager.is_rtl)
         self.status_bar.grid(row=1, column=0, columnspan=2, sticky="ew")
         self.update_char_count()
 
@@ -399,25 +497,23 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         self.title(self.language_manager.current["title"])
 
         tab_labels = self.language_manager.current
-        if hasattr(self, '_tab_btn_crypto'):
+        if hasattr(self, "_tab_btn_crypto"):
             self._tab_btn_crypto.configure(text="\U0001f510  " + tab_labels["tab_crypto"])
-        if hasattr(self, '_tab_btn_code'):
+        if hasattr(self, "_tab_btn_code"):
             self._tab_btn_code.configure(text="\U0001f4dd  " + tab_labels["tab_code"])
-
-        self.author.configure(text=self.language_manager.current["author"])
-
-        if hasattr(self, 'cipher_info_label'):
-            self.cipher_info_label.configure(
-                text=self.language_manager.current[f"desc_{self.current_cipher.lower()}"],
-                justify="right" if self.language_manager.is_rtl else "left"
-            )
 
         self._update_crypto_labels()
         self.update_keys()
         self._update_code_labels()
-        self.status_bar.set_status(self.language_manager.current["status_ready"])
-        # إعادة تخطيط صف أزرار العمليات وشريط الإحصاءات ونصوص الشريط الجانبي للاتجاه الجديد
         try:
+            self.status_bar.set_language(
+                self.language_manager.is_rtl, self.language_manager.current["status_ready"]
+            )
+        except Exception:
+            self.status_bar.set_status(self.language_manager.current["status_ready"])
+
+        try:
+            self._layout_crypto_headers()
             self._layout_main_buttons()
         except Exception:
             pass
@@ -426,15 +522,12 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         except Exception:
             pass
         try:
-            self.after(90, self._update_text_stats)
+            self.after(60, self._update_text_stats)
         except Exception:
             pass
-        # زر العودة في صفحة التحليل: نصه ورسمة سهمه يتبعان اللغة الجديدة
         try:
-            self.analysis_page_back.configure(
-                text=("\u2192  " if self.language_manager.is_rtl else "\u2190  ")
-                + self._L("العودة إلى التشفير", "Back to Encryption")
-            )
+            if hasattr(self, "_refresh_analysis_language"):
+                self._refresh_analysis_language()
         except Exception:
             pass
 
@@ -448,51 +541,15 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
             wanted = self._cipher_display(new_cipher)
             if self.cipher_menu.get() != wanted:
                 self.cipher_menu.set(wanted)
-        self._analysis_ready = False
-        # ألغِ أي بناء تحليل مؤجل أو تجزئة عجلات قديمة حتى لا تُبني نتيجة خاطئة أو تختفي الواجهات
-        self._cancel_deferred_analysis()
-        if getattr(self, "_analysis_build_after", None):
-            try: self.after_cancel(self._analysis_build_after)
-            except Exception: pass
-            self._analysis_build_after = None
-        # أغلق صفحة التحليل إن كانت مفتوحة وأزل أي محتوى قديم ونظّف صفحة التحليل بعنصر نائب خفيف
-        try:
-            self._close_analysis_page()
-            for w in self.analysis_content.winfo_children():
-                w.destroy()
-            # إخفاء زر التحليل عند تغيير الخوارزمية (لا يوجد تحليل جاهز بعد)
-            try:
-                self._analysis_bar.pack_forget()
-            except Exception:
-                pass
-            try:
-                self.analysis_page_title.configure(
-                    text=self._L("\U0001f50d  تحليل التشفير — خطوة بخطوة", "\U0001f50d  Encryption Analysis — Step by Step")
-                )
-            except Exception:
-                pass
-            # show a light placeholder inside the (hidden) analysis page
-            # so that when the user opens it they see guidance instead of a blank area
-            ph = ctk.CTkLabel(
-                self.analysis_content,
-                text=self._L(
-                    "تم تغيير الخوارزمية — أدخل النص واضغط تشفير ثم افتح التحليل لرؤية الشرح الجديد ✨",
-                    "Cipher changed — enter text, run Encrypt, then open Analysis for the new explanation ✨"
-                ),
-                font=("Segoe UI", 11),
-                text_color=self._T["TEXT_MUTED"],
-                wraplength=1600,
-                justify="center"
-            )
-            ph.pack(pady=14, padx=20)
-        except Exception:
-            pass
+        if hasattr(self, "_reset_analysis_state"):
+            self._reset_analysis_state()
 
-        if hasattr(self, 'cipher_info_label'):
+        if hasattr(self, "cipher_info_label"):
             t = self.language_manager.current
             self.cipher_info_label.configure(
-                text=t[f"desc_{self.current_cipher.lower()}"],
-                justify="right" if self.language_manager.is_rtl else "left"
+                text=self._fb(t[f"desc_{self.current_cipher.lower()}"]),
+                justify="right" if self.language_manager.is_rtl else "left",
+                anchor="e" if self.language_manager.is_rtl else "w",
             )
 
         self._update_crypto_labels()
@@ -502,28 +559,51 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
     def _update_crypto_labels(self):
         t = self.language_manager.current
         c = self.current_cipher
-        if hasattr(self, 'cipher_title_label'):
+        if hasattr(self, "cipher_title_label"):
             title_text = t[c.lower()]
-            self.cipher_title_label.configure(text=f"\U0001f510 {fix_bidi(title_text) if self.lang == 'AR' else title_text}")
-        if hasattr(self, 'cipher_desc_label'):
+            self.cipher_title_label.configure(
+                text=f"\U0001f510 {fix_bidi(title_text) if self.lang == 'AR' else title_text}"
+            )
+        if hasattr(self, "cipher_desc_label"):
             desc_text = t[f"desc_{c.lower()}"]
-            self.cipher_desc_label.configure(text=fix_bidi(desc_text) if self.lang == 'AR' else desc_text)
-        if hasattr(self, 'security_notice_label'):
+            self.cipher_desc_label.configure(
+                text=fix_bidi(desc_text) if self.lang == "AR" else desc_text
+            )
+        if hasattr(self, "security_notice_label"):
             self.security_notice_label.configure(
                 text=self._L(
-                    "⚠ تعليمي فقط — لا تستخدم هذه الخوارزميات لحماية بيانات حقيقية",
-                    "⚠ Educational only — do not use these algorithms to protect real data"
+                    "\u26a0 تعليمي فقط — لا تستخدم هذه الخوارزميات لحماية بيانات حقيقية",
+                    "\u26a0 Educational only — do not use these algorithms to protect real data",
                 )
             )
-        if hasattr(self, 'encrypt_btn'):
+        if hasattr(self, "input_label"):
+            self.input_label.configure(text="\U0001f4dd " + t["input_text"])
+        if hasattr(self, "key_label"):
+            self.key_label.configure(text="\U0001f511 " + t["key"])
+        if hasattr(self, "output_label"):
+            self.output_label.configure(text="\u2728 " + t["output_text"])
+        if hasattr(self, "input_hint_label"):
+            hint = t.get(f"hint_{c.lower()}", "")
+            self.input_hint_label.configure(
+                text=("\u2139\ufe0f " + (fix_bidi(hint) if self.lang == "AR" else hint)) if hint else ""
+            )
+        if hasattr(self, "analysis_btn_bar"):
+            self.analysis_btn_bar.configure(text=self._L("عرض التحليل", "Open"))
+        if hasattr(self, "_analysis_bar_label"):
+            self._analysis_bar_label.configure(
+                text=self._L("\U0001f50d  تحليل التشفير جاهز", "\U0001f50d  Analysis Ready")
+            )
+        if hasattr(self, "_sync_cipher_textbox_fonts"):
+            self._sync_cipher_textbox_fonts()
+        if hasattr(self, "encrypt_btn"):
             self.encrypt_btn.configure(text="\U0001f512 " + t["encrypt"])
-        if hasattr(self, 'decrypt_btn'):
+        if hasattr(self, "decrypt_btn"):
             self.decrypt_btn.configure(text="\U0001f513 " + t["decrypt"])
-        if hasattr(self, 'analysis_btn'):
+        if hasattr(self, "analysis_btn"):
             self.analysis_btn.configure(text="\U0001f50d " + t["analysis"])
-        if hasattr(self, 'copy_btn'):
+        if hasattr(self, "copy_btn"):
             self.copy_btn.configure(text="\U0001f4cb " + t["copy"])
-        if hasattr(self, 'clear_btn'):
+        if hasattr(self, "clear_btn"):
             self.clear_btn.configure(text="\U0001f5d1\ufe0f " + t["clear"])
 
     def _update_code_labels(self):
@@ -534,10 +614,9 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
             self.expl_title_label.configure(text="\U0001f4d6 " + t["explanation"])
         if hasattr(self, 'copy_code_btn'):
             self.copy_code_btn.configure(text=self._L("\U0001f4cb \u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f", "\U0001f4cb Copy Code"))
-        # الأداء: إعادة بناء الشيفرة (~1200 سطر مُلوَّن) كانت تتكلف 300-570ms في كل تغيير شفرة.
-        # تُعاد الآن بعد idle إن كان التبويب ظاهرًا، وإلا تؤجَّل حتى عودة المستخدم لتبويب الشيفرة.
+        self._rendered_code_key = None
         if getattr(self, "_current_tab", None) == "code":
-            self.after(10, self.update_code_content)
+            self.update_code_content()
         else:
             self._code_dirty = True
 
@@ -592,7 +671,7 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
             result = future.result()
             self.output_box.delete("1.0", "end")
             self.output_box.insert("1.0", result)
-            self.status_bar.set_status("✅ " + translations["status_ready"], "#10b981")
+            self.status_bar.set_status(translations["status_ready"], "#10b981")
             self.operations_count += 1
             if hasattr(self, "ops_label"):
                 self.ops_label.configure(text=f"{self.operations_count} {translations['operations']}")
@@ -604,11 +683,31 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
             self.status_bar.set_status("❌ " + translations["status_error"], "#ef4444")
 
     def _set_crypto_controls_enabled(self, enabled):
+        T = self._T
         state = "normal" if enabled else "disabled"
-        for button_name in ("encrypt_btn", "decrypt_btn"):
+        for button_name in ("encrypt_btn", "decrypt_btn", "quick_test_btn", "analysis_btn"):
             button = getattr(self, button_name, None)
             if button is not None:
-                button.configure(state=state)
+                try:
+                    button.configure(state=state)
+                except Exception:
+                    pass
+        if not enabled:
+            for button_name in ("encrypt_btn", "decrypt_btn"):
+                button = getattr(self, button_name, None)
+                if button is not None:
+                    try:
+                        button.configure(fg_color=T.get("BG_DISABLED", T["BG_CARD"]))
+                    except Exception:
+                        pass
+        else:
+            try:
+                if hasattr(self, "encrypt_btn"):
+                    self.encrypt_btn.configure(fg_color=T["SUCCESS"])
+                if hasattr(self, "decrypt_btn"):
+                    self.decrypt_btn.configure(fg_color=T["WARNING"])
+            except Exception:
+                pass
 
     def run_encrypt(self):
         self._run_crypto_operation("encrypt")
@@ -620,13 +719,13 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         result = self.output_box.get("1.0", "end-1c")
         if result.strip():
             pyperclip.copy(result)
-            self.status_bar.set_status("\u2705 " + self.language_manager.current["status_copied"], "#10b981")
+            self.status_bar.set_status(self.language_manager.current["status_copied"], "#10b981")
 
     def copy_code(self):
         code_text = CryptoCore.get_full_code(self.current_cipher)
         if code_text.strip():
             pyperclip.copy(code_text)
-            self.status_bar.set_status("\u2705 " + self._L("\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u060a \u0628\u0646\u062c\u0627\u062d!", "Code copied to clipboard!"), "#10b981")
+            self.status_bar.set_status(self._L("\u062a\u0645 \u0646\u0633\u062e \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0628\u0631\u0645\u062c\u064a\u060a \u0628\u0646\u062c\u0627\u062d!", "Code copied to clipboard!"), "#10b981")
 
     def swap_texts(self):
         output_text = self.output_box.get("1.0", "end-1c")
@@ -665,6 +764,8 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         return self.update_char_count(event)
 
     def on_closing(self):
+        if hasattr(self, "_cancel_deferred_analysis"):
+            self._cancel_deferred_analysis()
         self.controller.close()
         self.destroy()
 
@@ -695,18 +796,28 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
 
     def _refresh_history(self):
         T = self._T
+        is_rtl = self.language_manager.is_rtl
         for w in self.history_list_frame.winfo_children():
             w.destroy()
         if not self.history_items:
-            no_data = "لا توجد عمليات" if self.language_manager.is_rtl else "No operations"
-            ctk.CTkLabel(self.history_list_frame, text=no_data, font=("Segoe UI", 10), text_color=T["TEXT_MUTED"]).pack(pady=10)
+            no_data = self.language_manager.current["no_history"]
+            ctk.CTkLabel(
+                self.history_list_frame, text=no_data, font=AppFonts.MICRO, text_color=T["TEXT_MUTED"]
+            ).pack(pady=10)
             return
         for item in self.history_items:
             row = ctk.CTkFrame(self.history_list_frame, fg_color=T["BG_CARD"], corner_radius=6)
             row.pack(fill="x", pady=2, padx=2)
             icon = "\U0001f510" if item["type"] == "encrypt" else "\U0001f513" if item["type"] == "decrypt" else "\U0001f9ea"
-            ctk.CTkLabel(row, text=f"{icon} {item['cipher']}", font=("Segoe UI", 9, "bold"), text_color=T["PRIMARY_LIGHT"]).pack(side="left", padx=5, pady=4)
-            ctk.CTkLabel(row, text=item["time"], font=("Segoe UI", 8), text_color=T["TEXT_MUTED"]).pack(side="right", padx=5, pady=4)
+            disp = self._cipher_display(item["cipher"]) if hasattr(self, "_cipher_display") else item["cipher"]
+            side_name = "right" if is_rtl else "left"
+            side_time = "left" if is_rtl else "right"
+            ctk.CTkLabel(
+                row, text=f"{icon} {disp}", font=AppFonts.MICRO_BOLD, text_color=T["PRIMARY_LIGHT"]
+            ).pack(side=side_name, padx=6, pady=4)
+            ctk.CTkLabel(
+                row, text=item["time"], font=("Cascadia Code", 9), text_color=T["TEXT_MUTED"]
+            ).pack(side=side_time, padx=6, pady=4)
 
     def _clear_history(self):
         self.history_items.clear()
@@ -714,44 +825,81 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
 
     # ─── نصائح المساعدة ───
     def _show_help(self):
+        is_rtl = self.language_manager.is_rtl
+        anchor = "e" if is_rtl else "w"
+        justify = "right" if is_rtl else "left"
         tips = {
             "AR": [
                 ("\U0001f4a1", "نصيحة سريعة", "اضغط زر 'اختبار سريع' لتجربة الخوارزمية فوراً"),
-                ("\U0001f504", "تبديل النصوص", "استخدم زر 🔄 لتبديل النص بين حقل الإدخال والإخراج"),
-                ("\U0001f3af", "اختيار المفتاح", "كل خوارزمية لها مفتاح مختلف - راجع الوصف أسفل اسم الخوارزمية"),
-                ("\U0001f4dd", "شرح الكود", "انتقل لتبويب 'شرح الكود' لفهم كيف تعمل كل خوارزمية"),
-                ("\U0001f3a8", "الثيمات", "غيّر المظهر من قسم الثيمات في الشريط الجانبي"),
-                ("\U0001f4d6", "اللغة", "يمكنك التبديل بين العربية والإنجليزية من زر اللغة"),
+                ("\U0001f50d", "تحليل الخوارزمية", "بعد التشفير أو فك التشفير، افتح 'التحليل' لمتابعة الشرح التفاعلي خطوة بخطوة"),
+                ("\U0001f504", "تبديل النصوص", "استخدم زر 🔄 لنقل النتيجة إلى خانة النص لاختبار فك التشفير"),
+                ("\U0001f3af", "اختيار المفتاح", "كل خوارزمية لها مفتاح مختلف — راجع التلميح أعلى حقل الإدخال"),
+                ("\U0001f4dd", "شرح الكود", "انتقل لتبويب 'شرح الكود البرمجي' لفهم البنية البرمجية للخوارزمية"),
+                ("\U0001f3a8", "الثيمات واللغة", "غيّر المظهر أو اللغة من الشريط الجانبي في أي وقت"),
             ],
             "EN": [
                 ("\U0001f4a1", "Quick Tip", "Press 'Quick Test' to try the algorithm instantly"),
-                ("\U0001f504", "Swap Texts", "Use 🔄 to swap text between input and output"),
-                ("\U0001f3af", "Key Selection", "Each algorithm has a different key - check the description below"),
-                ("\U0001f4dd", "Code Explanation", "Go to 'Code Explanation' tab to understand how each algorithm works"),
-                ("\U0001f3a8", "Themes", "Change the appearance from the themes section in the sidebar"),
-                ("\U0001f4d6", "Language", "Switch between Arabic and English from the language button"),
-            ]
+                ("\U0001f50d", "Code Analysis", "After encrypting or decrypting, open 'Analyze' for the interactive step-by-step studio"),
+                ("\U0001f504", "Swap Texts", "Use 🔄 to move output back to input and verify decryption"),
+                ("\U0001f3af", "Key Selection", "Each algorithm requires specific keys — check the hint above the input box"),
+                ("\U0001f4dd", "Code Explanation", "Go to 'Code Explanation' tab to inspect the Python implementation"),
+                ("\U0001f3a8", "Themes & Language", "Switch themes or AR/EN language from the sidebar anytime"),
+            ],
         }
         dialog = ctk.CTkToplevel(self)
-        dialog.title("\u2753 " + (fix_bidi("مساعدة") if self.language_manager.is_rtl else "Help"))
-        dialog.geometry("450x400")
+        dialog.title("\u2753 " + self.language_manager.current["help"])
+        dialog.geometry("480x480")
         dialog.configure(fg_color=self._T["BG_DARK"])
         dialog.transient(self)
         dialog.grab_set()
 
-        title = ctk.CTkLabel(dialog, text="\u2753 " + (fix_bidi("نصائح مساعدة") if self.language_manager.is_rtl else "Help Tips"), font=("Segoe UI", 20, "bold"), text_color=self._T["TEXT_WHITE"])
-        title.pack(pady=20)
+        title = ctk.CTkLabel(
+            dialog,
+            text="\u2753 " + self.language_manager.current["help_title"],
+            font=AppFonts.TITLE_AR,
+            text_color=self._T["TEXT_WHITE"],
+        )
+        title.pack(pady=(18, 12))
 
         for icon, heading, desc in tips[self.lang]:
-            card = ctk.CTkFrame(dialog, fg_color=self._T["BG_CARD"], corner_radius=10)
-            card.pack(fill="x", padx=20, pady=5)
+            card = ctk.CTkFrame(
+                dialog,
+                fg_color=self._T["BG_CARD"],
+                corner_radius=10,
+                border_width=1,
+                border_color=self._T["BORDER_COLOR"],
+            )
+            card.pack(fill="x", padx=20, pady=4)
             inner = ctk.CTkFrame(card, fg_color="transparent")
-            inner.pack(fill="x", padx=12, pady=10)
-            ctk.CTkLabel(inner, text=f"{icon} {heading}", font=("Segoe UI", 13, "bold"), text_color=self._T["PRIMARY_LIGHT"]).pack(anchor="w")
-            ctk.CTkLabel(inner, text=desc, font=("Segoe UI", 11), text_color=self._T["TEXT_LIGHT"], wraplength=350, justify="right" if self.language_manager.is_rtl else "left").pack(anchor="w", pady=(2, 0))
+            inner.pack(fill="x", padx=12, pady=8)
+            ctk.CTkLabel(
+                inner,
+                text=self._fb(f"{icon} {heading}"),
+                font=AppFonts.BODY_BOLD,
+                text_color=self._T["PRIMARY_LIGHT"],
+                anchor=anchor,
+            ).pack(fill="x")
+            ctk.CTkLabel(
+                inner,
+                text=self._fb(desc),
+                font=AppFonts.CAPTION,
+                text_color=self._T["TEXT_LIGHT"],
+                wraplength=400,
+                anchor=anchor,
+                justify=justify,
+            ).pack(fill="x", pady=(2, 0))
 
-        close_btn = ctk.CTkButton(dialog, text="\u2716 " + (fix_bidi("إغلاق") if self.language_manager.is_rtl else "Close"), command=dialog.destroy, fg_color=self._T["ERROR"], hover_color=self._T["ERROR_LIGHT"], corner_radius=8, height=35)
-        close_btn.pack(pady=15)
+        close_btn = ctk.CTkButton(
+            dialog,
+            text="\u2716 " + self.language_manager.current["close"],
+            command=dialog.destroy,
+            fg_color=self._T["ERROR"],
+            hover_color=self._T["ERROR_LIGHT"],
+            font=AppFonts.BUTTON_SMALL,
+            corner_radius=8,
+            height=36,
+        )
+        close_btn.pack(pady=14)
 
 if __name__ == "__main__":
     app = CryptoApp()

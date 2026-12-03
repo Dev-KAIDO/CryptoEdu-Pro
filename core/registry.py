@@ -26,6 +26,18 @@ class KeyFieldSpec:
     placeholder: str = ""
     note: str = ""
     bounded: bool = False
+    placeholder_en: str = ""
+    note_en: str = ""
+
+    def localized_placeholder(self, lang: str) -> str:
+        if lang == "EN" and self.placeholder_en:
+            return self.placeholder_en
+        return self.placeholder
+
+    def localized_note(self, lang: str) -> str:
+        if lang == "EN" and self.note_en:
+            return self.note_en
+        return self.note
 
 
 @dataclass(frozen=True)
@@ -54,7 +66,7 @@ _ALGORITHMS = (
         "Affine",
         "affine",
         (
-            KeyFieldSpec("m", "key_m", "int", "7", 80),
+            KeyFieldSpec("m", "key_m", "int", "7", 80, note="(أولي مع 26/28)", note_en="(coprime)"),
             KeyFieldSpec("k", "key_k", "int", "10", 80),
         ),
         "classical",
@@ -68,17 +80,28 @@ _ALGORITHMS = (
     AlgorithmSpec(
         "Hill",
         "hill",
-        (KeyFieldSpec("key", "key", default="HILL", width=200, placeholder="HILL أو 3,2,5,7", note="(4 أحرف أو 4 أرقام)"),),
+        (
+            KeyFieldSpec(
+                "key",
+                "key",
+                default="HILL",
+                width=200,
+                placeholder="HILL أو 3,2,5,7",
+                placeholder_en="HILL or 3,2,5,7",
+                note="(4 أحرف أو 4 أرقام)",
+                note_en="(4 letters or 4 ints)",
+            ),
+        ),
         "classical",
     ),
     AlgorithmSpec(
         "DiffieHellman",
         "dh",
         (
-            KeyFieldSpec("p", "key_p", "int", "23", 50, bounded=True),
-            KeyFieldSpec("g", "key_g", "int", "5", 50),
-            KeyFieldSpec("a", "key_a", "int", "6", 50),
-            KeyFieldSpec("b", "key_b", "int", "15", 50),
+            KeyFieldSpec("p", "key_p", "int", "23", 60, bounded=True),
+            KeyFieldSpec("g", "key_g", "int", "5", 60),
+            KeyFieldSpec("a", "key_a", "int", "6", 60),
+            KeyFieldSpec("b", "key_b", "int", "15", 60),
         ),
         "public_key",
         pass_language=True,
@@ -88,9 +111,9 @@ _ALGORITHMS = (
         "RSA",
         "rsa",
         (
-            KeyFieldSpec("p", "key_p", "int", "23", 60, bounded=True),
-            KeyFieldSpec("q", "key_q", "int", "113", 60, bounded=True),
-            KeyFieldSpec("e", "key_e", "int", "207", 60),
+            KeyFieldSpec("p", "key_p", "int", "23", 65, bounded=True),
+            KeyFieldSpec("q", "key_q", "int", "113", 65, bounded=True),
+            KeyFieldSpec("e", "key_e", "int", "207", 65),
         ),
         "public_key",
         text_limit=1_000,
@@ -100,7 +123,18 @@ _ALGORITHMS = (
     AlgorithmSpec(
         "SDES",
         "sdes",
-        (KeyFieldSpec("key", "key_binary_key", default="1010110011", width=160, placeholder="1010110011", note="(10 بت ثنائي)"),),
+        (
+            KeyFieldSpec(
+                "key",
+                "key_binary_key",
+                default="1010110011",
+                width=160,
+                placeholder="1010110011",
+                placeholder_en="1010110011",
+                note="(10 بت ثنائي)",
+                note_en="(10 binary bits)",
+            ),
+        ),
         "block",
         normalize_binary=True,
         quick_text="10101101",
@@ -113,9 +147,11 @@ _ALGORITHMS = (
                 "key",
                 "key_des_key",
                 default="0001001100110100010101110111100110011011101111001101111111110001",
-                width=300,
+                width=360,
                 placeholder="0001001100110100010101110111100110011011101111001101111111110001",
+                placeholder_en="64-bit binary key",
                 note="(64 بت ثنائي / 56 فعال)",
+                note_en="(64-bit binary / 56 effective)",
             ),
         ),
         "block",

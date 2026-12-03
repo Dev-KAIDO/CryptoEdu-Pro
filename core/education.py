@@ -5,8 +5,12 @@ from the executable cryptographic implementation in :mod:`core.algorithms`.
 """
 
 
+import textwrap
+
+
 class EducationCatalog:
-        def get_full_code(cipher_name):
+    @staticmethod
+    def get_full_code(cipher_name):
             """الحصول على الكود الكامل للخوارزمية المختارة مع الشرح"""
             
             # كود كامل لكل خوارزمية مع شرح مفصل
@@ -640,8 +644,17 @@ class EducationCatalog:
     '''
             }
             
-            return full_codes.get(cipher_name, "لا يوجد كود متاح لهذه الخوارزمية")
-        def get_explanation(cipher_name, lang="AR"):
+            code = full_codes.get(cipher_name)
+            if code is None:
+                return "لا يوجد كود متاح لهذه الخوارزمية"
+            lines = code.splitlines()
+            if len(lines) > 1:
+                rest = textwrap.dedent("\n".join(lines[1:]))
+                return f"{lines[0]}\n{rest}"
+            return code
+
+    @staticmethod
+    def get_explanation(cipher_name, lang="AR"):
             """الحصول على شرح تفصيلي للخوارزمية مفصل خطوة بخطوة"""
             explanations = {
                 "Caesar": {

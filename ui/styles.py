@@ -66,42 +66,58 @@ class AppColors:
     SHADOW = "#000000"
 
 class AppFonts:
-    """إعدادات الخطوط"""
-    # خطوط عربية وإنجليزية
-    TITLE_AR = ("Segoe UI", 28, "bold")
-    TITLE_EN = ("Segoe UI", 28, "bold")
-    
-    SUBTITLE_AR = ("Segoe UI", 16, "normal")
-    SUBTITLE_EN = ("Segoe UI", 16, "normal")
-    
-    BODY_AR = ("Segoe UI", 13, "normal")
-    BODY_EN = ("Segoe UI", 13, "normal")
-    
-    BUTTON = ("Segoe UI", 14, "bold")
-    BUTTON_LARGE = ("Segoe UI", 16, "bold")
-    
-    CODE = ("Cascadia Code", 12, "normal")
-    CODE_BOLD = ("Cascadia Code", 12, "bold")
-    CODE_LARGE = ("Cascadia Code", 14, "normal")
-    
-    SMALL = ("Segoe UI", 11, "normal")
-    SMALL_BOLD = ("Segoe UI", 11, "bold")
-    
+    """إعدادات الخطوط الموحدة للتطبيق (عربي/إنجليزي + خط برمجي للشيفرات)"""
+    UI_FAMILY = "Segoe UI"
+    MONO_FAMILY = "Cascadia Code"
+
+    # العناوين
+    HERO_TITLE = (UI_FAMILY, 24, "bold")
+    TITLE_AR = (UI_FAMILY, 22, "bold")
+    TITLE_EN = (UI_FAMILY, 22, "bold")
+    SECTION_TITLE = (UI_FAMILY, 16, "bold")
+    CARD_TITLE = (UI_FAMILY, 14, "bold")
+
+    # النصوص والبطاقات
+    SUBTITLE_AR = (UI_FAMILY, 14, "normal")
+    SUBTITLE_EN = (UI_FAMILY, 14, "normal")
+    BODY = (UI_FAMILY, 13, "normal")
+    BODY_BOLD = (UI_FAMILY, 13, "bold")
+    BODY_AR = (UI_FAMILY, 13, "normal")
+    BODY_EN = (UI_FAMILY, 13, "normal")
+
+    # الأزرار
+    BUTTON = (UI_FAMILY, 13, "bold")
+    BUTTON_SMALL = (UI_FAMILY, 12, "bold")
+    BUTTON_LARGE = (UI_FAMILY, 15, "bold")
+
+    # الخطوط البرمجية للأكواد والمعادلات والبتات
+    CODE = (MONO_FAMILY, 12, "normal")
+    CODE_BOLD = (MONO_FAMILY, 12, "bold")
+    CODE_SMALL = (MONO_FAMILY, 11, "normal")
+    CODE_SMALL_BOLD = (MONO_FAMILY, 11, "bold")
+    CODE_LARGE = (MONO_FAMILY, 14, "normal")
+    CODE_LARGE_BOLD = (MONO_FAMILY, 14, "bold")
     MONO = ("Consolas", 12, "normal")
-    
-    # للعناوين الكبيرة
-    HERO_TITLE = ("Segoe UI", 36, "bold")
-    
+
+    # النصوص الصغيرة والتسميات
+    CAPTION = (UI_FAMILY, 11, "normal")
+    CAPTION_BOLD = (UI_FAMILY, 11, "bold")
+    SMALL = (UI_FAMILY, 11, "normal")
+    SMALL_BOLD = (UI_FAMILY, 11, "bold")
+    MICRO = (UI_FAMILY, 10, "normal")
+    MICRO_BOLD = (UI_FAMILY, 10, "bold")
+
     # للأرقام والإحصائيات
-    STAT_NUMBER = ("Segoe UI", 24, "bold")
-    STAT_LABEL = ("Segoe UI", 11, "normal")
+    STAT_NUMBER = (UI_FAMILY, 22, "bold")
+    STAT_LABEL = (UI_FAMILY, 11, "normal")
+
 
 class AppSizes:
-    """الأحجام والمسافات"""
+    """الأحجام والمسافات الموحدة"""
     SIDEBAR_WIDTH = 280
-    BUTTON_HEIGHT = 45
-    BUTTON_HEIGHT_SMALL = 35
-    INPUT_HEIGHT = 150
+    BUTTON_HEIGHT = 42
+    BUTTON_HEIGHT_SMALL = 34
+    INPUT_HEIGHT = 130
     CARD_RADIUS = 12
     BUTTON_RADIUS = 10
     PADDING_SMALL = 8
