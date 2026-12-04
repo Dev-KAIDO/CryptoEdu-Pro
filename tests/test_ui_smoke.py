@@ -149,6 +149,17 @@ class TestCryptoAppSmoke(unittest.TestCase):
         for bad in ("\u2066", "\u2067", "\u2069"):
             self.assertNotIn(bad, sample)
 
+    def test_brand_and_window_icons_loaded(self):
+        import os
+        from ui.app_icon import load_brand_ctk_image, resource_path
+
+        self.assertTrue(os.path.exists(resource_path("cryptoedu.ico")))
+        self.assertTrue(os.path.exists(resource_path(os.path.join("docs", "cryptoedu-icon.png"))))
+        self.assertIsNotNone(load_brand_ctk_image((42, 42)))
+        self.assertTrue(getattr(self.app, "_brand_has_image", False))
+        self.assertTrue(getattr(self.app, "_header_has_image", False))
+        self.assertIsNotNone(getattr(self.app, "_app_icon_photo", None))
+
 
 if __name__ == "__main__":
     unittest.main()

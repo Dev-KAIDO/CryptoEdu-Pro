@@ -3,6 +3,7 @@
 import customtkinter as ctk
 
 from core.registry import algorithm_names, get_algorithm
+from ui.app_icon import load_brand_ctk_image
 from ui.styles import AppFonts, AppSizes
 from ui.theme_manager import THEME_DEFINITIONS
 from ui.widgets import GlassDropdown
@@ -51,12 +52,21 @@ class SidebarViewMixin:
         logo_row = ctk.CTkFrame(brand_frame, fg_color="transparent")
         logo_row.pack(fill="x")
 
+        brand_img = load_brand_ctk_image((44, 44))
+        self._brand_has_image = brand_img is not None
         self.icon_bg = ctk.CTkFrame(
-            logo_row, fg_color=T["PRIMARY"], corner_radius=14, width=46, height=46
+            logo_row,
+            fg_color="transparent" if self._brand_has_image else T["PRIMARY"],
+            corner_radius=12,
+            width=46,
+            height=46,
         )
         self.icon_bg.pack(side="left")
         self.icon_bg.pack_propagate(False)
-        ctk.CTkLabel(self.icon_bg, text="\U0001f510", font=("Segoe UI", 22)).pack(expand=True)
+        if brand_img is not None:
+            ctk.CTkLabel(self.icon_bg, text="", image=brand_img).pack(expand=True)
+        else:
+            ctk.CTkLabel(self.icon_bg, text="\U0001f510", font=("Segoe UI", 22)).pack(expand=True)
 
         title_col = ctk.CTkFrame(logo_row, fg_color="transparent")
         title_col.pack(side="left", padx=(10, 0), fill="x", expand=True)
@@ -100,7 +110,7 @@ class SidebarViewMixin:
 
         def _divider():
             d = ctk.CTkFrame(body, height=1, fg_color=T["BORDER_COLOR"])
-            d.pack(fill="x", padx=12, pady=8)
+            d.pack(fill="x", padx=12, pady=5)
             self._sidebar_dividers.append(d)
 
         _divider()
@@ -135,7 +145,7 @@ class SidebarViewMixin:
 
         # Theme selector (Frosted Glass Dropdown)
         theme_section = ctk.CTkFrame(body, fg_color="transparent")
-        theme_section.pack(pady=(10, 2), padx=12, fill="x")
+        theme_section.pack(pady=(6, 2), padx=12, fill="x")
 
         self._sidebar_theme_label = ctk.CTkLabel(
             theme_section,
@@ -206,7 +216,7 @@ class SidebarViewMixin:
             border_width=1,
             border_color=T["BORDER_COLOR"],
         )
-        self.cipher_info_card.pack(pady=(10, 6), padx=12, fill="x")
+        self.cipher_info_card.pack(pady=(6, 4), padx=12, fill="x")
 
         desc_txt = self.language_manager.current[f"desc_{self.current_cipher.lower()}"]
         self.cipher_info_label = ctk.CTkLabel(
@@ -218,7 +228,7 @@ class SidebarViewMixin:
             justify="right" if is_rtl else "left",
             anchor=anchor,
         )
-        self.cipher_info_label.pack(fill="x", padx=12, pady=10)
+        self.cipher_info_label.pack(fill="x", padx=12, pady=7)
 
         # Actions, operations counter, history, help
         stats_frame = ctk.CTkFrame(body, fg_color="transparent")

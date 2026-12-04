@@ -20,6 +20,7 @@ from ui.language_manager import LanguageManager
 from ui.theme_manager import ThemeManager
 from core.textutils import fix_bidi
 
+from ui.app_icon import apply_window_icon, set_windows_app_user_model_id
 from ui.styles import AppFonts, AppSizes
 from ui.widgets import StatusBar
 
@@ -85,6 +86,7 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         self.app_state.closing = value
 
     def __init__(self):
+        set_windows_app_user_model_id()
         super().__init__()
 
         self.app_state = AppState()
@@ -94,16 +96,18 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         self._T = self.theme_manager.current
 
         self.title(self.language_manager.current["title"])
-        self.geometry("1400x900")
-        self.minsize(1200, 700)
+        sw = max(1080, int(self.winfo_screenwidth() or 1400))
+        sh = max(680, int(self.winfo_screenheight() or 900))
+        win_w = min(1320, max(1060, sw - 80))
+        win_h = min(820, max(660, sh - 80))
+        pos_x = max(0, (sw - win_w) // 2)
+        pos_y = max(0, (sh - win_h) // 2 - 14)
+        self.geometry(f"{win_w}x{win_h}+{pos_x}+{pos_y}")
+        self.minsize(1040, 640)
         ctk.set_appearance_mode("dark")
         ctk.set_default_color_theme("blue")
 
-        icon_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cryptoedu.ico")
-        try:
-            self.iconbitmap(icon_path)
-        except Exception:
-            pass
+        apply_window_icon(self)
 
         self.grid_columnconfigure(0, weight=0)
         self.grid_columnconfigure(1, weight=1)
@@ -167,7 +171,6 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
     def _apply_theme_sidebar(self):
         T = self._T
         for attr, kwargs in (
-            ("icon_bg", {"fg_color": T["PRIMARY"]}),
             ("logo", {"text_color": T["TEXT_WHITE"]}),
             ("author_card", {"fg_color": T["BG_CARD"], "border_color": T["BORDER_COLOR"]}),
             ("author", {"text_color": T["PRIMARY_LIGHT"]}),
@@ -228,6 +231,11 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
             except Exception:
                 pass
         try:
+            if not getattr(self, "_brand_has_image", False):
+                self.icon_bg.configure(fg_color=T["PRIMARY"])
+        except Exception:
+            pass
+        try:
             self._refresh_history()
         except Exception:
             pass
@@ -277,7 +285,12 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
 
         for attr, kwargs in (
             ("_tab_bar", {"fg_color": T["BG_CARD"]}),
-            ("_title_icon_box", {"fg_color": T["PRIMARY"]}),
+            (
+                "_title_icon_box",
+                {"fg_color": T["BG_CARD"], "border_color": T["PRIMARY"]}
+                if getattr(self, "_header_has_image", False)
+                else {"fg_color": T["PRIMARY"]},
+            ),
             ("cipher_title_label", {"text_color": T["TEXT_WHITE"]}),
             ("cipher_desc_label", {"text_color": T["TEXT_GRAY"]}),
             ("security_notice_label", {"text_color": T["WARNING_LIGHT"]}),
@@ -562,7 +575,7 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         if hasattr(self, "cipher_title_label"):
             title_text = t[c.lower()]
             self.cipher_title_label.configure(
-                text=f"\U0001f510 {fix_bidi(title_text) if self.lang == 'AR' else title_text}"
+                text=fix_bidi(title_text) if self.lang == "AR" else title_text
             )
         if hasattr(self, "cipher_desc_label"):
             desc_text = t[f"desc_{c.lower()}"]
@@ -850,6 +863,7 @@ class CryptoApp(SidebarViewMixin, AnalysisViewMixin, KeyFieldsMixin, CodeViewMix
         dialog.title("\u2753 " + self.language_manager.current["help"])
         dialog.geometry("480x480")
         dialog.configure(fg_color=self._T["BG_DARK"])
+        apply_window_icon(dialog)
         dialog.transient(self)
         dialog.grab_set()
 

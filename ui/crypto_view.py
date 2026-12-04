@@ -5,6 +5,7 @@ import customtkinter as ctk
 from core.alphabet import ARABIC_INDEX, LATIN_INDEX, is_arabic_text, normalize_arabic
 from core.registry import get_algorithm
 from core.textutils import fix_bidi
+from ui.app_icon import load_brand_ctk_image
 from ui.styles import AppFonts, AppSizes
 
 
@@ -24,11 +25,22 @@ class CryptoViewMixin:
         header_frame.pack(fill="x", padx=20, pady=(10, 4))
         self._header_frame = header_frame
 
+        header_img = load_brand_ctk_image((38, 38))
+        self._header_has_image = header_img is not None
         self._title_icon_box = ctk.CTkFrame(
-            header_frame, fg_color=T["PRIMARY"], corner_radius=12, width=48, height=48
+            header_frame,
+            fg_color=T["BG_CARD"] if self._header_has_image else T["PRIMARY"],
+            border_width=1 if self._header_has_image else 0,
+            border_color=T["PRIMARY"],
+            corner_radius=12,
+            width=48,
+            height=48,
         )
         self._title_icon_box.pack_propagate(False)
-        ctk.CTkLabel(self._title_icon_box, text="\U0001f510", font=("Segoe UI", 22)).pack(expand=True)
+        if header_img is not None:
+            ctk.CTkLabel(self._title_icon_box, text="", image=header_img).pack(expand=True)
+        else:
+            ctk.CTkLabel(self._title_icon_box, text="\U0001f510", font=("Segoe UI", 22)).pack(expand=True)
 
         self._title_text_frame = ctk.CTkFrame(header_frame, fg_color="transparent")
 
